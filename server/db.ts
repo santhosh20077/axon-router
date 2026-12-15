@@ -513,6 +513,9 @@ export class OmniRouteDB {
 
     // Seed an initial Agent session
     const defaultTools = [
+      'mdn_docs_search', 'github_latest_release',
+      'github_issue_search', 'github_read_file', 'stackoverflow_search', 'stackoverflow_answer',
+      'pypi_package_info', 'osv_dependency_check',
       'github_repo_search',
       'npm_package_info',
       'wikipedia_search',
@@ -1323,6 +1326,9 @@ export class OmniRouteDB {
     const id = `sess_${crypto.randomBytes(6).toString('hex')}`;
     const now = new Date().toISOString();
     const defaultTools = [
+      'mdn_docs_search', 'github_latest_release',
+      'github_issue_search', 'github_read_file', 'stackoverflow_search', 'stackoverflow_answer',
+      'pypi_package_info', 'osv_dependency_check',
       'github_repo_search',
       'npm_package_info',
       'wikipedia_search',

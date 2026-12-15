@@ -27,6 +27,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { api } from '../api';
+import { CODING_TOOL_NAMES } from '../../shared/toolProfiles';
 import type {
   AgentMessageRecord,
   AgentSessionRecord,
@@ -181,6 +182,7 @@ export function AgentView({ onNotify }: AgentViewProps) {
   const [subagentModalOpen, setSubagentModalOpen] = useState(false);
   const [editingSubagent, setEditingSubagent] = useState<SubAgentConfig | null>(null);
   const [sessionSearch, setSessionSearch] = useState('');
+  const [toolSearch, setToolSearch] = useState('');
 
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
@@ -1451,7 +1453,18 @@ export function AgentView({ onNotify }: AgentViewProps) {
               </div>
 
               <div className="divide-y divide-[var(--ui-303036)] border border-[var(--ui-303036)] rounded-md">
-                {builtInTools.map((t) => {
+                <div className="space-y-2 p-3">
+                  <input aria-label="Search built-in tools" placeholder="Search tools" value={toolSearch}
+                    onChange={(event) => setToolSearch(event.target.value)}
+                    className="w-full rounded-md border border-[var(--ui-38383f)] bg-[var(--ui-101012)] px-3 py-2 text-sm" />
+                  <button type="button" className="topbar-action" onClick={async () => {
+                    const saved = await handleUpdateSession((session) => ({
+                      enabledTools: [...new Set([...session.enabledTools, ...CODING_TOOL_NAMES])],
+                    }));
+                    if (saved) onNotify('Coding tools enabled', 'ok');
+                  }}>Enable coding tools</button>
+                </div>
+                {builtInTools.filter((t) => `${t.name} ${t.title} ${t.description}`.toLowerCase().includes(toolSearch.toLowerCase().trim())).map((t) => {
                   const checked = pendingTools[t.name] ?? activeSession?.enabledTools.includes(t.name) ?? false;
                   return (
                     <label key={t.name} className="p-3 flex items-start gap-2.5 cursor-pointer hover:bg-[var(--ui-27272d)]/40">

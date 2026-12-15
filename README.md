@@ -50,6 +50,8 @@ Open http://127.0.0.1:3188. The prompt `Calculate 2+3` exercises a tool call in 
 
 Agent Studio includes GitHub repository search, npm package information, Wikipedia search and Crossref paper search. New chats enable these read-only tools by default. For existing chats, enable them under Agent settings → Tools. Search terms are sent to the respective public services, which may apply rate limits.
 
+The coding tools also include MDN documentation search, GitHub issue search, source file reading and release notes, Stack Overflow search and answer reading, PyPI package information, and OSV dependency advisory checks. Use **Inspector → Tools → Enable coding tools** to enable the read-only coding tools for an existing chat. The tool search field filters the list. Public services can rate-limit requests and may return incomplete results.
+
 HTML, SVG, JSX and TSX code blocks show an interactive sandbox preview in chat. HTML previews also incorporate CSS and JavaScript blocks from the same response. Use View code to switch back, Download to save a snippet, and the desktop or mobile buttons to resize the preview. React previews support React imports and require a default export or named App component. External packages and network requests inside previews are restricted. Other languages remain available as code blocks.
 
 ## Local access security

@@ -17,7 +17,7 @@ export const RESEARCH_TOOLS = [
   makeTool('crossref_paper_search', 'Research paper search', 'Find scholarly works and DOI links using Crossref metadata.', 'query', 'Research topic or paper title'),
 ];
 
-async function readLimited(response: globalThis.Response): Promise<string> {
+export async function readLimited(response: globalThis.Response): Promise<string> {
   const reader = response.body?.getReader();
   if (!reader) return '';
   const chunks: Uint8Array[] = [];

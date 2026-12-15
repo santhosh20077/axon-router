@@ -5,6 +5,7 @@ export function shouldAttachToolsForPrompt(message: string, customToolNames: str
   const text = message.trim();
   if (!text) return false;
   return (
+    /\b(stack\s?overflow|pypi|python package|dependency audit|vulnerabilit(?:y|ies)|security advisory|osv|github issue|source file|mdn|documentation|release notes|latest release|debug(?:ging)?|exception|traceback|stack trace|compile error|build error)\b/i.test(text) ||
     /\b(github|npm|wikipedia|crossref|scholarly|research papers|package version|repository search)\b/i.test(text) ||
     /https?:\/\/|\b(fetch|scrape|webpage|website|url)\b/i.test(text) ||
     /\b(calc|calculate|compute|spend|multiply|divide|percent)\b|\d+(?:\.\d+)?\s*(?:[+\-*/^%])\s*\d+/i.test(text) ||

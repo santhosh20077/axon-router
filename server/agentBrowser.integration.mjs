@@ -138,6 +138,15 @@ test('production browser navigation and interrupted-response recovery', { timeou
   }
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await page.getByRole('button', { name: 'Toggle Trace & Config panel' }).click();
+  await page.getByRole('button', { name: 'Tools', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Search built-in tools' }).fill('MDN');
+  await page.getByText('MDN documentation search', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Enable coding tools' }).click();
+  await page.getByText('Coding tools enabled', { exact: true }).waitFor();
+  const configured = await (await fetch(base + `/api/agent/sessions/${teamSession.id}/messages`)).json();
+  assert.ok(configured.session.enabledTools.includes('osv_dependency_check'));
+  await page.getByRole('button', { name: 'Close inspector' }).click();
   await page.route('**/api/health', (route) => route.fulfill({ json: { ok: true, service: 'OmniRoute-Lite' } }));
   await page.reload();
   await page.getByText('AXON server update needed', { exact: true }).waitFor();

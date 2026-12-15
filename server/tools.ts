@@ -4,6 +4,7 @@ import { db, type OmniRouteDB } from './db.ts';
 import { routerEngine, type OmniRouteEngine } from './router.ts';
 import type { CustomToolRecord, NormalizedToolDefinition } from './types.ts';
 import { RESEARCH_TOOLS, runResearchTool } from './researchTools.ts';
+import { DEVELOPER_TOOLS, runDeveloperTool } from './developerTools.ts';
 
 export interface BuiltInToolMeta {
   name: string;
@@ -13,6 +14,7 @@ export interface BuiltInToolMeta {
 }
 
 export const BUILT_IN_TOOLS: BuiltInToolMeta[] = [
+  ...DEVELOPER_TOOLS,
   ...RESEARCH_TOOLS,
   {
     name: 'math_evaluate',
@@ -470,6 +472,8 @@ export async function executeAgentTool(
   const engine = context.engine ?? routerEngine;
   context.signal?.throwIfAborted();
   try {
+    const developerResult = await runDeveloperTool(toolName, args, context.signal);
+    if (developerResult !== null) return developerResult;
     const researchResult = await runResearchTool(toolName, args, context.signal);
     if (researchResult !== null) return researchResult;
     if (toolName === 'math_evaluate') {
