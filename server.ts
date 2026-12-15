@@ -8,6 +8,7 @@ import { ProviderCallError } from './server/adapters.ts';
 import { AgentSessionBusyError, runAgentTurn } from './server/agent.ts';
 import { validateAgentSessionPatch } from './server/agentValidation.ts';
 import { AXON_RUNTIME_REVISION } from './shared/runtimeVersion.ts';
+import { createLocalAccessGuard } from './server/localAccess.ts';
 import { db } from './server/db.ts';
 import { routerEngine } from './server/router.ts';
 import { buildRustInstallScript, listRustWorkspaceFiles } from './server/rustExport.ts';
@@ -26,6 +27,7 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 async function createApp() {
   const app = express();
   const httpServer = createHttpServer(app);
+  app.use(createLocalAccessGuard());
   app.use(express.json({ limit: '4mb' }));
 
   // Optional Gateway Bearer Auth middleware for /v1/* endpoints
@@ -36,7 +38,7 @@ async function createApp() {
     }
     // Allow internal Admin Playground calls when explicitly flagged from same-origin UI
     if (req.headers['x-omniroute-playground'] === 'true' && req.headers.origin) {
-      const host = req.headers['x-forwarded-host'] || req.headers.host;
+      const host = req.headers.host;
       try {
         const originHost = new URL(String(req.headers.origin)).host;
         if (host && originHost === host) {
@@ -846,8 +848,9 @@ async function createApp() {
     });
   }, 5 * 60 * 1000).unref();
 
-  httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`OmniRoute-Lite gateway listening on http://0.0.0.0:${PORT}`);
+  const host = process.env.AXON_HOST || '127.0.0.1';
+  httpServer.listen(PORT, host, () => {
+    console.log(`AXON gateway listening on http://${host}:${PORT}`);
   });
 }
 

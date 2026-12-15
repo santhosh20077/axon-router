@@ -46,6 +46,12 @@ node server/fixtures/seed-smoke.mjs
 
 Open http://127.0.0.1:3188. The prompt `Calculate 2+3` exercises a tool call in direct chat. An orchestrated request exercises planning and parallel workers. The prompt `SMOKE_FAIL` simulates a provider outage on the lead model. Choose smoke-worker from the retry picker to verify recovery. The mock does not forward requests to external services. Stop both processes when finished.
 
+## Local access security
+
+AXON listens on `127.0.0.1` by default and rejects untrusted host headers and cross-site writes. For a trusted reverse proxy, set `AXON_HOST` to the desired bind address and `AXON_ALLOWED_HOSTS` to a comma-separated list of hostnames. The admin API has no built-in user authentication. Use an authenticated reverse proxy and TLS before exposing it to a network. Do not expose the console directly to the internet.
+
+Keep provider credentials in your local environment or the console. The local database, environment files and browser logs are excluded from Git. Never commit the vault master key.
+
 ## Provider errors
 
 Agent requests allow 180 seconds per attempt by default. Set `AXON_AGENT_TIMEOUT_MS` to change the limit, up to 600000 milliseconds. Streaming activity resets the idle timer. Auto lead selection considers capability, success rate and latency once a model has at least five successful observations and an 85% success rate. With insufficient data it falls back to the reasoning-large route. Automatic leads can retry a measured backup before output starts. A manually selected lead remains pinned. Interrupted responses remain available to copy until the next run or session change.
