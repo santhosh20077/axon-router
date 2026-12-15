@@ -5,6 +5,7 @@ export function shouldAttachToolsForPrompt(message: string, customToolNames: str
   const text = message.trim();
   if (!text) return false;
   return (
+    /\b(github|npm|wikipedia|crossref|scholarly|research papers|package version|repository search)\b/i.test(text) ||
     /https?:\/\/|\b(fetch|scrape|webpage|website|url)\b/i.test(text) ||
     /\b(calc|calculate|compute|spend|multiply|divide|percent)\b|\d+(?:\.\d+)?\s*(?:[+\-*/^%])\s*\d+/i.test(text) ||
     /\b(json|pretty[- ]?print|validate)\b/i.test(text) ||

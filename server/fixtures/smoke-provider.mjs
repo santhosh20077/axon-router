@@ -33,7 +33,11 @@ http.createServer(async (req, res) => {
     return;
   }
   let content = 'Smoke response';
-  if (prompt.includes('Break this request into parallel subtasks')) {
+  if (messages.at(-1)?.content?.includes('SMOKE_HTML_PREVIEW')) {
+    content = '```html\n<button id="counter" onclick="this.textContent=\'Clicked\'">Click me</button>\n```\n```css\nbutton{color:red}\n```';
+  } else if (messages.at(-1)?.content?.includes('SMOKE_REACT_PREVIEW')) {
+    content = '```tsx\nexport default function App() { return <h1>React preview works</h1> }\n```';
+  } else if (prompt.includes('Break this request into parallel subtasks')) {
     content = JSON.stringify({ subtasks: [
       { role: 'Builder', modelClass: 'code', instruction: 'Build the page' },
       { role: 'Reviewer', modelClass: 'fast-small', instruction: 'Review the page' },

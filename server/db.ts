@@ -513,6 +513,10 @@ export class OmniRouteDB {
 
     // Seed an initial Agent session
     const defaultTools = [
+      'github_repo_search',
+      'npm_package_info',
+      'wikipedia_search',
+      'crossref_paper_search',
       'math_evaluate',
       'web_fetch_extract',
       'router_health_inspector',
@@ -1319,6 +1323,10 @@ export class OmniRouteDB {
     const id = `sess_${crypto.randomBytes(6).toString('hex')}`;
     const now = new Date().toISOString();
     const defaultTools = [
+      'github_repo_search',
+      'npm_package_info',
+      'wikipedia_search',
+      'crossref_paper_search',
       'math_evaluate',
       'web_fetch_extract',
       'router_health_inspector',

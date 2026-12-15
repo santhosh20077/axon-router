@@ -46,6 +46,12 @@ node server/fixtures/seed-smoke.mjs
 
 Open http://127.0.0.1:3188. The prompt `Calculate 2+3` exercises a tool call in direct chat. An orchestrated request exercises planning and parallel workers. The prompt `SMOKE_FAIL` simulates a provider outage on the lead model. Choose smoke-worker from the retry picker to verify recovery. The mock does not forward requests to external services. Stop both processes when finished.
 
+## Agent research tools and code previews
+
+Agent Studio includes GitHub repository search, npm package information, Wikipedia search and Crossref paper search. New chats enable these read-only tools by default. For existing chats, enable them under Agent settings → Tools. Search terms are sent to the respective public services, which may apply rate limits.
+
+HTML, SVG, JSX and TSX code blocks show an interactive sandbox preview in chat. HTML previews also incorporate CSS and JavaScript blocks from the same response. Use View code to switch back, Download to save a snippet, and the desktop or mobile buttons to resize the preview. React previews support React imports and require a default export or named App component. External packages and network requests inside previews are restricted. Other languages remain available as code blocks.
+
 ## Local access security
 
 AXON listens on `127.0.0.1` by default and rejects untrusted host headers and cross-site writes. For a trusted reverse proxy, set `AXON_HOST` to the desired bind address and `AXON_ALLOWED_HOSTS` to a comma-separated list of hostnames. The admin API has no built-in user authentication. Use an authenticated reverse proxy and TLS before exposing it to a network. Do not expose the console directly to the internet.

@@ -184,6 +184,15 @@
 .message-code-header button { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 .message-code-header button:hover { color: var(--ui-fafafa); }
 .message-code pre { overflow-x: auto; padding: 14px; font-size: 13px; line-height: 1.55; }
+.code-block-actions { display: flex; align-items: center; gap: 14px; }
+.code-preview { background: var(--ui-202024); }
+.code-preview-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; color: var(--ui-a1a1aa); font-size: 11px; }
+.code-preview-toolbar span { margin-right: auto; }
+.code-preview-toolbar button { padding: 5px; border-radius: 5px; }
+.code-preview-toolbar button[aria-pressed="true"] { color: var(--ui-a78bfa); background: var(--ui-302343); }
+.code-preview iframe { display: block; width: 100%; height: 360px; border: 0; background: white; margin-inline: auto; }
+.code-preview iframe.is-mobile { width: min(375px, 100%); }
+.preview-error { padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ui-a1a1aa); font-size: 12px; }
 .message-table { overflow-x: auto; }
 .message-table table { border-collapse: collapse; min-width: 100%; font-size: 14px; }
 .message-table th, .message-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--ui-38383f); }

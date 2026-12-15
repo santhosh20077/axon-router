@@ -3,6 +3,7 @@ import net from 'node:net';
 import { db, type OmniRouteDB } from './db.ts';
 import { routerEngine, type OmniRouteEngine } from './router.ts';
 import type { CustomToolRecord, NormalizedToolDefinition } from './types.ts';
+import { RESEARCH_TOOLS, runResearchTool } from './researchTools.ts';
 
 export interface BuiltInToolMeta {
   name: string;
@@ -12,6 +13,7 @@ export interface BuiltInToolMeta {
 }
 
 export const BUILT_IN_TOOLS: BuiltInToolMeta[] = [
+  ...RESEARCH_TOOLS,
   {
     name: 'math_evaluate',
     title: 'Math & Data Expression Evaluator',
@@ -468,6 +470,8 @@ export async function executeAgentTool(
   const engine = context.engine ?? routerEngine;
   context.signal?.throwIfAborted();
   try {
+    const researchResult = await runResearchTool(toolName, args, context.signal);
+    if (researchResult !== null) return researchResult;
     if (toolName === 'math_evaluate') {
       const expr = String(args.expression || '').trim();
       if (!expr) return JSON.stringify({ error: 'expression parameter is required' });

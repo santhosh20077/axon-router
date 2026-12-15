@@ -9,6 +9,7 @@ import { AgentSessionBusyError, runAgentTurn } from './server/agent.ts';
 import { validateAgentSessionPatch } from './server/agentValidation.ts';
 import { AXON_RUNTIME_REVISION } from './shared/runtimeVersion.ts';
 import { createLocalAccessGuard } from './server/localAccess.ts';
+import { compileReactPreview } from './server/previewCompiler.ts';
 import { db } from './server/db.ts';
 import { routerEngine } from './server/router.ts';
 import { buildRustInstallScript, listRustWorkspaceFiles } from './server/rustExport.ts';
@@ -210,6 +211,18 @@ async function createApp() {
   });
 
   // Analytics & Logs
+  app.post('/api/preview/compile', async (req: Request, res: Response) => {
+    const { code, language } = req.body ?? {};
+    if (typeof code !== 'string' || code.length > 100_000 || !['jsx', 'tsx'].includes(language)) {
+      return res.status(400).json({ error: 'Provide JSX or TSX code up to 100000 characters' });
+    }
+    try {
+      return res.json({ bundle: await compileReactPreview(code, language) });
+    } catch (error) {
+      return res.status(400).json({ error: error instanceof Error ? error.message.slice(0, 1500) : 'Preview compilation failed' });
+    }
+  });
+
   app.get('/api/analytics', (_req: Request, res: Response) => {
     res.json(routerEngine.getAnalyticsSummary());
   });
