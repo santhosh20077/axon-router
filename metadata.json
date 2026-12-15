@@ -1,0 +1,6 @@
+{
+  "name": "OmniRoute-Lite",
+  "description": "Self-hosted multi-provider LLM router, OpenAI-compatible gateway, and multi-step AI agent platform with encrypted SQLite vault and companion Rust engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

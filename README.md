@@ -1,0 +1,53 @@
+# AXON Control Console
+
+AXON provides a multi-provider LLM gateway and an Agent Studio for direct chat, tool calls, and multi-agent orchestration.
+
+## Local development
+
+Install dependencies with `npm install`, then run `npm run dev`. Open http://localhost:3000. Development mode watches backend files and restarts when they change. Set `PORT` to change the port and `OMNIROUTE_DB_PATH` to use a different SQLite database. Provider credentials and model settings are managed in the console.
+
+## Verification
+
+Run these commands from the project directory.
+
+```powershell
+npm run lint
+npm test
+npm run test:integration
+npx playwright install chromium
+npm run test:browser
+npm run build
+```
+
+The tests use local fixtures and do not require provider credentials. They cover routing, model discovery, tool permissions, cancellation, session validation, orchestration, and sub-agent management. The HTTP integration test starts isolated local servers and a temporary database to verify custom tools in workers, streaming, concurrent-request rejection and cancellation recovery. The browser test builds the app and verifies navigation, theme switching, sub-agent editing and interrupted-response recovery in Chromium.
+
+## Browser smoke testing
+
+Use a separate database and ports to avoid changing live conversations or credentials. In one PowerShell window, run the local mock provider.
+
+```powershell
+node server/fixtures/smoke-provider.mjs
+```
+
+In a second window, start an isolated AXON instance.
+
+```powershell
+$env:PORT = '3188'
+$env:OMNIROUTE_DB_PATH = Join-Path $env:TEMP ("axon-smoke-" + [guid]::NewGuid().ToString() + ".db")
+npm run dev
+```
+
+In a third window, seed the isolated instance once.
+
+```powershell
+$env:AXON_SMOKE_URL = 'http://127.0.0.1:3188'
+node server/fixtures/seed-smoke.mjs
+```
+
+Open http://127.0.0.1:3188. The prompt `Calculate 2+3` exercises a tool call in direct chat. An orchestrated request exercises planning and parallel workers. The prompt `SMOKE_FAIL` simulates a provider outage on the lead model. Choose smoke-worker from the retry picker to verify recovery. The mock does not forward requests to external services. Stop both processes when finished.
+
+## Provider errors
+
+Agent requests allow 180 seconds per attempt by default. Set `AXON_AGENT_TIMEOUT_MS` to change the limit, up to 600000 milliseconds. Streaming activity resets the idle timer. Auto lead selection considers capability, success rate and latency once a model has at least five successful observations and an 85% success rate. With insufficient data it falls back to the reasoning-large route. Automatic leads can retry a measured backup before output starts. A manually selected lead remains pinned. Interrupted responses remain available to copy until the next run or session change.
+
+A provider can return an error even when AXON is healthy. Agent Studio displays the error and offers retry and model selection. The Cloudflare Playground adapter requires Playwright and Chromium in the upstream OmniRoute deployment. Run that deployment's Playwright CLI with `install chromium` to install the matching browser. The local upstream runtime was installed and verified with direct and orchestrated requests. Live provider availability and credentials are outside the local test suite.

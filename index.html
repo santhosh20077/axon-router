@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      try {
+        var theme = localStorage.getItem('axon-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="/src/index.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/axon-mark.svg" />
+    <title>AXON — Multi-Provider LLM Router & Agent Platform</title>
+    <meta
+      name="description"
+      content="Self-hosted multi-provider LLM router, OpenAI-compatible gateway, and multi-step AI agent platform with encrypted SQLite vault and companion Rust engine."
+    />
+    <meta property="og:title" content="AXON — Multi-Provider LLM Router & Agent Platform" />
+    <meta
+      property="og:description"
+      content="Self-hosted multi-provider LLM router, OpenAI-compatible gateway, and multi-step AI agent platform with encrypted SQLite vault and companion Rust engine."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-[#7C3AED]/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
